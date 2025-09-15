@@ -1,0 +1,125 @@
+"use client"
+
+import { Line, LineChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts"
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  ChartLegend,
+  ChartLegendContent,
+} from "@/components/ui/chart"
+import { stockLevelData } from "@/lib/data"
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { useState } from "react"
+import { sub, format, parseISO } from "date-fns"
+
+const chartConfig = {
+  GPU: {
+    label: "GPU",
+    color: "hsl(var(--chart-1))",
+  },
+  RAM: {
+    label: "RAM",
+    color: "hsl(var(--chart-2))",
+  },
+  CPU: {
+    label: "CPU",
+    color: "hsl(var(--chart-3))",
+  },
+} satisfies ChartConfig
+
+type TimeRange = '1w' | '1m' | '3m';
+
+export function StockLevelChart() {
+  const [timeRange, setTimeRange] = useState<TimeRange>('1m');
+
+  const filterData = (data: typeof stockLevelData, range: TimeRange) => {
+    const now = new Date();
+    let startDate: Date;
+
+    switch (range) {
+      case '1w':
+        startDate = sub(now, { weeks: 1 });
+        break;
+      case '1m':
+        startDate = sub(now, { months: 1 });
+        break;
+      case '3m':
+      default:
+        startDate = sub(now, { months: 3 });
+        break;
+    }
+    
+    // Filter mock data by date string
+    return data.filter(item => parseISO(item.date) >= startDate);
+  };
+  
+  const filteredData = filterData(stockLevelData, timeRange);
+
+  return (
+    <div className="flex flex-col gap-4">
+      <div className="flex justify-end">
+        <Tabs value={timeRange} onValueChange={(value) => setTimeRange(value as TimeRange)} className="w-auto">
+          <TabsList>
+            <TabsTrigger value="1w">1 Week</TabsTrigger>
+            <TabsTrigger value="1m">1 Month</TabsTrigger>
+            <TabsTrigger value="3m">3 Months</TabsTrigger>
+          </TabsList>
+        </Tabs>
+      </div>
+
+      <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
+        <LineChart
+          accessibilityLayer
+          data={filteredData}
+          margin={{
+            left: 12,
+            right: 12,
+            top: 12
+          }}
+        >
+          <CartesianGrid vertical={false} />
+          <XAxis
+            dataKey="date"
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+            tickFormatter={(value) => format(parseISO(value), 'MMM d')}
+          />
+           <YAxis
+            tickLine={false}
+            axisLine={false}
+            tickMargin={8}
+           />
+          <ChartTooltip
+            cursor={false}
+            content={<ChartTooltipContent indicator="dot" />}
+          />
+           <ChartLegend content={<ChartLegendContent />} />
+          <Line
+            dataKey="GPU"
+            type="monotone"
+            stroke="var(--color-GPU)"
+            strokeWidth={2.5}
+            dot={false}
+          />
+          <Line
+            dataKey="RAM"
+            type="monotone"
+            stroke="var(--color-RAM)"
+            strokeWidth={2.5}
+            dot={false}
+          />
+          <Line
+            dataKey="CPU"
+            type="monotone"
+            stroke="var(--color-CPU)"
+            strokeWidth={2.5}
+            dot={false}
+          />
+        </LineChart>
+      </ChartContainer>
+    </div>
+  );
+}

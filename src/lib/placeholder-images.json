@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "GeForce RTX 4090",
+      "imageUrl": "https://picsum.photos/seed/1/100/100",
+      "imageHint": "graphics card"
+    },
+    {
+      "id": "2",
+      "description": "Ryzen 9 7950X",
+      "imageUrl": "https://picsum.photos/seed/2/100/100",
+      "imageHint": "computer processor"
+    },
+    {
+      "id": "3",
+      "description": "Corsair Vengeance 32GB",
+      "imageUrl": "https://picsum.photos/seed/3/100/100",
+      "imageHint": "computer RAM"
+    },
+    {
+      "id": "4",
+      "description": "Samsung 980 Pro 2TB",
+      "imageUrl": "https://picsum.photos/seed/4/100/100",
+      "imageHint": "SSD storage"
+    },
+    {
+      "id": "5",
+      "description": "ASUS ROG Strix B650E-F",
+      "imageUrl": "https://picsum.photos/seed/5/100/100",
+      "imageHint": "computer motherboard"
+    },
+    {
+      "id": "6",
+      "description": "GeForce RTX 4080 Super",
+      "imageUrl": "https://picsum.photos/seed/6/100/100",
+      "imageHint": "graphics card"
+    }
+  ]
 }
