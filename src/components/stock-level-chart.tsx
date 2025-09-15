@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/chart"
 import { stockLevelData } from "@/lib/data"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useState } from "react"
+import { useState, useMemo } from "react"
 import { sub, format, parseISO } from "date-fns"
 
 const chartConfig = {
@@ -34,11 +34,11 @@ type TimeRange = '1w' | '1m' | '3m';
 export function StockLevelChart() {
   const [timeRange, setTimeRange] = useState<TimeRange>('1m');
 
-  const filterData = (data: typeof stockLevelData, range: TimeRange) => {
+  const filteredData = useMemo(() => {
     const now = new Date();
     let startDate: Date;
 
-    switch (range) {
+    switch (timeRange) {
       case '1w':
         startDate = sub(now, { weeks: 1 });
         break;
@@ -51,11 +51,8 @@ export function StockLevelChart() {
         break;
     }
     
-    // Filter mock data by date string
-    return data.filter(item => parseISO(item.date) >= startDate);
-  };
-  
-  const filteredData = filterData(stockLevelData, timeRange);
+    return stockLevelData.filter(item => parseISO(item.date) >= startDate);
+  }, [timeRange]);
 
   return (
     <div className="flex flex-col gap-4">
