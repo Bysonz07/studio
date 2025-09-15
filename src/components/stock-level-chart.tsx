@@ -61,7 +61,7 @@ export function StockLevelChart() {
     <div className="flex flex-col gap-4">
       <div className="flex justify-end">
         <Tabs value={timeRange} onValueChange={(value) => setTimeRange(value as TimeRange)} className="w-auto">
-          <TabsList>
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="1w">1 Week</TabsTrigger>
             <TabsTrigger value="1m">1 Month</TabsTrigger>
             <TabsTrigger value="3m">3 Months</TabsTrigger>
@@ -69,56 +69,58 @@ export function StockLevelChart() {
         </Tabs>
       </div>
 
-      <ChartContainer config={chartConfig} className="min-h-[300px] w-full">
-        <LineChart
-          accessibilityLayer
-          data={filteredData}
-          margin={{
-            left: 12,
-            right: 12,
-            top: 12
-          }}
-        >
-          <CartesianGrid vertical={false} />
-          <XAxis
-            dataKey="date"
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-            tickFormatter={(value) => format(parseISO(value), 'MMM d')}
-          />
-           <YAxis
-            tickLine={false}
-            axisLine={false}
-            tickMargin={8}
-           />
-          <ChartTooltip
-            cursor={false}
-            content={<ChartTooltipContent indicator="dot" />}
-          />
-           <ChartLegend content={<ChartLegendContent />} />
-          <Line
-            dataKey="GPU"
-            type="monotone"
-            stroke="var(--color-GPU)"
-            strokeWidth={2.5}
-            dot={false}
-          />
-          <Line
-            dataKey="RAM"
-            type="monotone"
-            stroke="var(--color-RAM)"
-            strokeWidth={2.5}
-            dot={false}
-          />
-          <Line
-            dataKey="CPU"
-            type="monotone"
-            stroke="var(--color-CPU)"
-            strokeWidth={2.5}
-            dot={false}
-          />
-        </LineChart>
+      <ChartContainer config={chartConfig} className="min-h-[200px] w-full sm:min-h-[300px]">
+        <ResponsiveContainer>
+          <LineChart
+            accessibilityLayer
+            data={filteredData}
+            margin={{
+              left: 12,
+              right: 12,
+              top: 12,
+            }}
+          >
+            <CartesianGrid vertical={false} />
+            <XAxis
+              dataKey="date"
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+              tickFormatter={(value) => format(parseISO(value), 'MMM d')}
+            />
+            <YAxis
+              tickLine={false}
+              axisLine={false}
+              tickMargin={8}
+            />
+            <ChartTooltip
+              cursor={false}
+              content={<ChartTooltipContent indicator="dot" />}
+            />
+            <ChartLegend content={<ChartLegendContent />} />
+            <Line
+              dataKey="GPU"
+              type="monotone"
+              stroke="var(--color-GPU)"
+              strokeWidth={2.5}
+              dot={false}
+            />
+            <Line
+              dataKey="RAM"
+              type="monotone"
+              stroke="var(--color-RAM)"
+              strokeWidth={2.5}
+              dot={false}
+            />
+            <Line
+              dataKey="CPU"
+              type="monotone"
+              stroke="var(--color-CPU)"
+              strokeWidth={2.5}
+              dot={false}
+            />
+          </LineChart>
+        </ResponsiveContainer>
       </ChartContainer>
     </div>
   );

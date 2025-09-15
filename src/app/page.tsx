@@ -7,7 +7,7 @@ import {
   CardTitle,
   CardDescription,
 } from '@/components/ui/card';
-import { Download, Cpu, MemoryStick, Activity, ArrowDown, ArrowUp } from 'lucide-react';
+import { Download, Cpu, Activity, ArrowDown, ArrowUp } from 'lucide-react';
 import { StockLevelChart } from '@/components/stock-level-chart';
 import { RecentMovementsTable } from '@/components/recent-movements-table';
 
