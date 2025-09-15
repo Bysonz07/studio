@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/chart"
 import { stockLevelData } from "@/lib/data"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { sub, format, parseISO } from "date-fns"
 
 const chartConfig = {
@@ -33,8 +33,15 @@ type TimeRange = '1w' | '1m' | '3m';
 
 export function StockLevelChart() {
   const [timeRange, setTimeRange] = useState<TimeRange>('1m');
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const filteredData = useMemo(() => {
+    if (!isClient) return [];
+    
     const now = new Date();
     let startDate: Date;
 
@@ -51,8 +58,24 @@ export function StockLevelChart() {
         break;
     }
     
-    return stockLevelData.filter(item => parseISO(item.date) >= startDate);
-  }, [timeRange]);
+    return stockLevelData.filter(item => {
+        try {
+            const itemDate = parseISO(item.date);
+            return itemDate >= startDate;
+        } catch (e) {
+            console.error('Invalid date format:', item.date, e);
+            return false;
+        }
+    });
+  }, [timeRange, isClient]);
+
+  if (!isClient) {
+    return (
+      <div className="flex items-center justify-center min-h-[200px] w-full sm:min-h-[300px]">
+        {/* You can add a loader here if you want */}
+      </div>
+    );
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -83,7 +106,13 @@ export function StockLevelChart() {
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickFormatter={(value) => format(parseISO(value), 'MMM d')}
+              tickFormatter={(value) => {
+                try {
+                  return format(parseISO(value), 'MMM d')
+                } catch {
+                  return ''
+                }
+              }}
             />
             <YAxis
               tickLine={false}
