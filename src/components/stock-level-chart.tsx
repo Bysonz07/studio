@@ -15,17 +15,13 @@ import { useState, useMemo, useEffect } from "react"
 import { sub, format, parseISO } from "date-fns"
 
 const chartConfig = {
-  GPU: {
-    label: "GPU",
-    color: "hsl(var(--chart-1))",
-  },
-  RAM: {
-    label: "RAM",
+  incoming: {
+    label: "Incoming",
     color: "hsl(var(--chart-2))",
   },
-  CPU: {
-    label: "CPU",
-    color: "hsl(var(--chart-3))",
+  outgoing: {
+    label: "Outgoing",
+    color: "hsl(var(--chart-5))",
   },
 } satisfies ChartConfig
 
@@ -61,7 +57,7 @@ export function StockLevelChart() {
     return stockLevelData.filter(item => {
         try {
             const itemDate = parseISO(item.date);
-            return itemDate >= startDate;
+            return itemDate >= startDate && itemDate <= now;
         } catch (e) {
             console.error('Invalid date format:', item.date, e);
             return false;
@@ -124,9 +120,8 @@ export function StockLevelChart() {
               content={<ChartTooltipContent indicator="dot" />}
             />
             <ChartLegend content={<ChartLegendContent />} />
-            <Bar dataKey="GPU" fill="var(--color-GPU)" radius={4} />
-            <Bar dataKey="RAM" fill="var(--color-RAM)" radius={4} />
-            <Bar dataKey="CPU" fill="var(--color-CPU)" radius={4} />
+            <Bar dataKey="incoming" fill="var(--color-incoming)" radius={4} />
+            <Bar dataKey="outgoing" fill="var(--color-outgoing)" radius={4} />
           </BarChart>
         </ResponsiveContainer>
       </ChartContainer>

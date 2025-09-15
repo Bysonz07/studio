@@ -1,3 +1,4 @@
+
 export type StockMovement = {
   id: string;
   productName: string;
@@ -66,22 +67,17 @@ export const recentMovements: StockMovement[] = [
 ];
 
 export const stockLevelData = [
-    { date: "2024-05-01", GPU: 200, RAM: 400, CPU: 150 },
-    { date: "2024-05-05", GPU: 220, RAM: 450, CPU: 180 },
-    { date: "2024-05-10", GPU: 210, RAM: 430, CPU: 200 },
-    { date: "2024-05-15", GPU: 250, RAM: 480, CPU: 220 },
-    { date: "2024-05-20", GPU: 240, RAM: 470, CPU: 210 },
-    { date: "2024-05-25", GPU: 280, RAM: 500, CPU: 250 },
-    { date: "2024-06-01", GPU: 400, RAM: 600, CPU: 300 },
-    { date: "2024-06-05", GPU: 380, RAM: 550, CPU: 320 },
-    { date: "2024-06-10", GPU: 420, RAM: 580, CPU: 280 },
-    { date: "2024-06-15", GPU: 450, RAM: 620, CPU: 350 },
-    { date: "2024-06-20", GPU: 430, RAM: 610, CPU: 340 },
-    { date: "2024-06-25", GPU: 480, RAM: 650, CPU: 380 },
-    { date: "2024-07-01", GPU: 500, RAM: 700, CPU: 400 },
-    { date: "2024-07-05", GPU: 480, RAM: 680, CPU: 420 },
-    { date: "2024-07-10", GPU: 520, RAM: 710, CPU: 390 },
-    { date: "2024-07-15", GPU: 550, RAM: 750, CPU: 450 },
-    { date: "2024-07-20", GPU: 530, RAM: 740, CPU: 440 },
-    { date: "2024-07-25", GPU: 580, RAM: 780, CPU: 480 },
+  { date: '2024-05-01', incoming: 220, outgoing: 150 },
+  { date: '2024-05-08', incoming: 250, outgoing: 180 },
+  { date: '2024-05-15', incoming: 210, outgoing: 200 },
+  { date: '2024-05-22', incoming: 280, outgoing: 220 },
+  { date: '2024-05-29', incoming: 260, outgoing: 240 },
+  { date: '2024-06-05', incoming: 300, outgoing: 200 },
+  { date: '2024-06-12', incoming: 280, outgoing: 250 },
+  { date: '2024-06-19', incoming: 320, outgoing: 210 },
+  { date: '2024-06-26', incoming: 350, outgoing: 280 },
+  { date: '2024-07-03', incoming: 400, outgoing: 300 },
+  { date: '2024-07-10', incoming: 380, outgoing: 320 },
+  { date: '2024-07-17', incoming: 420, outgoing: 350 },
+  { date: '2024-07-24', incoming: 450, outgoing: 380 },
 ]
