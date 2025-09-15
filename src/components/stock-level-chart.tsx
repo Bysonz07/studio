@@ -1,6 +1,6 @@
 "use client"
 
-import { Line, LineChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts"
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, ResponsiveContainer } from "recharts"
 import {
   ChartConfig,
   ChartContainer,
@@ -91,7 +91,7 @@ export function StockLevelChart() {
 
       <ChartContainer config={chartConfig} className="min-h-[200px] w-full sm:min-h-[300px]">
         <ResponsiveContainer>
-          <LineChart
+          <BarChart
             accessibilityLayer
             data={filteredData}
             margin={{
@@ -124,28 +124,10 @@ export function StockLevelChart() {
               content={<ChartTooltipContent indicator="dot" />}
             />
             <ChartLegend content={<ChartLegendContent />} />
-            <Line
-              dataKey="GPU"
-              type="monotone"
-              stroke="var(--color-GPU)"
-              strokeWidth={2.5}
-              dot={false}
-            />
-            <Line
-              dataKey="RAM"
-              type="monotone"
-              stroke="var(--color-RAM)"
-              strokeWidth={2.5}
-              dot={false}
-            />
-            <Line
-              dataKey="CPU"
-              type="monotone"
-              stroke="var(--color-CPU)"
-              strokeWidth={2.5}
-              dot={false}
-            />
-          </LineChart>
+            <Bar dataKey="GPU" fill="var(--color-GPU)" radius={4} />
+            <Bar dataKey="RAM" fill="var(--color-RAM)" radius={4} />
+            <Bar dataKey="CPU" fill="var(--color-CPU)" radius={4} />
+          </BarChart>
         </ResponsiveContainer>
       </ChartContainer>
     </div>
