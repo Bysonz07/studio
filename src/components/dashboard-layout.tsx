@@ -14,6 +14,10 @@ import {
   SidebarInset,
   SidebarTrigger,
 } from '@/components/ui/sidebar';
+import {
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Bot, PackagePlus, User, Settings, LayoutGrid, LogOut, Upload } from 'lucide-react';
 import { Logo } from '@/components/icons';
@@ -27,6 +31,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { useSidebar } from './ui/sidebar';
+import { VisuallyHidden } from './ui/visually-hidden';
 
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutGrid },
