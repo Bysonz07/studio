@@ -1,7 +1,7 @@
 'use client';
 
-import {FirebaseOptions, initializeApp, getApps} from 'firebase/app';
-import {Auth, getAuth, connectAuthEmulator} from 'firebase/auth';
+import { FirebaseOptions, initializeApp, getApps } from 'firebase/app';
+import { Auth, getAuth, connectAuthEmulator } from 'firebase/auth';
 import {
   Firestore,
   getFirestore,
@@ -9,9 +9,9 @@ import {
 } from 'firebase/firestore';
 
 let app;
-const firebaseConfig: FirebaseOptions = JSON.parse(
-  process.env.NEXT_PUBLIC_FIREBASE_CONFIG || '{}'
-);
+const firebaseConfig: FirebaseOptions = process.env.NEXT_PUBLIC_FIREBASE_CONFIG
+  ? JSON.parse(process.env.NEXT_PUBLIC_FIREBASE_CONFIG)
+  : {};
 
 if (getApps().length === 0 && firebaseConfig.projectId) {
   app = initializeApp(firebaseConfig);
@@ -30,8 +30,8 @@ if (process.env.NEXT_PUBLIC_EMULATOR_HOST) {
   connectAuthEmulator(
     auth,
     `http://${process.env.NEXT_PUBLIC_EMULATOR_HOST}:9099`,
-    {disableWarnings: true}
+    { disableWarnings: true }
   );
 }
 
-export {app, auth, firestore};
+export { app, auth, firestore };
