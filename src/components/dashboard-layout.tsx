@@ -15,7 +15,7 @@ import {
   SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { Bot, PackagePlus, User, Settings, LayoutGrid, LogOut } from 'lucide-react';
+import { Bot, PackagePlus, User, Settings, LayoutGrid, LogOut, Upload } from 'lucide-react';
 import { Logo } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
@@ -31,6 +31,7 @@ import { useSidebar } from './ui/sidebar';
 const navItems = [
   { href: '/', label: 'Dashboard', icon: LayoutGrid },
   { href: '/stock-registration', label: 'Stock Registration', icon: PackagePlus },
+  { href: '/import', label: 'Import Data', icon: Upload },
   { href: '/ai-analysis', label: 'AI Analysis', icon: Bot },
 ];
 
