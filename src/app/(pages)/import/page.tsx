@@ -9,7 +9,7 @@ import { useState } from 'react';
 import Papa from 'papaparse';
 import { Loader2, Upload, FileText, CheckCircle } from 'lucide-react';
 import { collection, writeBatch, serverTimestamp, doc } from 'firebase/firestore';
-import { firestore } from '@/firebase/client';
+import { firestore } from '@/firebase';
 import { StockMovement } from '@/lib/data';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
