@@ -13,7 +13,7 @@ const firebaseConfig: FirebaseOptions = JSON.parse(
   process.env.NEXT_PUBLIC_FIREBASE_CONFIG || '{}'
 );
 
-if (getApps().length === 0) {
+if (getApps().length === 0 && firebaseConfig.projectId) {
   app = initializeApp(firebaseConfig);
 }
 
@@ -21,6 +21,7 @@ const firestore: Firestore = getFirestore();
 const auth: Auth = getAuth();
 
 if (process.env.NEXT_PUBLIC_EMULATOR_HOST) {
+  // We don't have this set, but it's good to keep it here for local development
   connectFirestoreEmulator(
     firestore,
     process.env.NEXT_PUBLIC_EMULATOR_HOST,
