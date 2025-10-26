@@ -9,9 +9,23 @@ import {
 } from 'firebase/firestore';
 
 let app;
-const firebaseConfig: FirebaseOptions = process.env.NEXT_PUBLIC_FIREBASE_CONFIG
-  ? JSON.parse(process.env.NEXT_PUBLIC_FIREBASE_CONFIG)
-  : {};
+let firebaseConfig: FirebaseOptions = {};
+
+if (process.env.NEXT_PUBLIC_FIREBASE_CONFIG) {
+  try {
+    const raw = process.env.NEXT_PUBLIC_FIREBASE_CONFIG.trim();
+
+    // detect if it’s double-stringified
+    const parsed =
+      raw.startsWith('"') && raw.endsWith('"')
+        ? JSON.parse(JSON.parse(raw))
+        : JSON.parse(raw);
+
+    firebaseConfig = parsed;
+  } catch (err) {
+    console.error('Invalid Firebase config:', err, process.env.NEXT_PUBLIC_FIREBASE_CONFIG);
+  }
+}
 
 if (getApps().length === 0 && firebaseConfig.projectId) {
   app = initializeApp(firebaseConfig);
@@ -21,7 +35,6 @@ const firestore: Firestore = getFirestore();
 const auth: Auth = getAuth();
 
 if (process.env.NEXT_PUBLIC_EMULATOR_HOST) {
-  // We don't have this set, but it's good to keep it here for local development
   connectFirestoreEmulator(
     firestore,
     process.env.NEXT_PUBLIC_EMULATOR_HOST,
